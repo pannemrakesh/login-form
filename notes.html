@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<script>
+    if (!localStorage.getItem("loggedInUser")) {
+        window.location.href = "login.html";
+    }
+</script>
+
+<h1 class="title">My Notes</h1>
+
+<div class="container">
+
+    <textarea id="noteInput" placeholder="Write a note..." style="width:90%; height:80px; border-radius:8px; padding:10px;"></textarea>
+    <button onclick="addNote()" class="btn">Add Note</button>
+
+    <h3>Your Notes:</h3>
+    <ul id="notesList" style="list-style:none; padding:0;"></ul>
+
+    <a href="dashboard.html" class="btn">Back to Dashboard</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

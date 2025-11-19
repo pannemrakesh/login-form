@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>See Logins</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1 class="title">Registered User</h1>
+
+<div class="container">
+    <p><strong>Username:</strong> <span id="showUser"></span></p>
+    <p><strong>Password:</strong> <span id="showPass"></span></p>
+
+    <a href="index.html" class="btn">Back</a>
+</div>
+
+<script>
+    document.getElementById("showUser").textContent = localStorage.getItem("username") ?? "Not registered";
+    document.getElementById("showPass").textContent = localStorage.getItem("password") ?? "Not registered";
+</script>
+
+</body>
+</html>

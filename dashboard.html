@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+<script>
+    // If user is not logged in → redirect to login page
+    if (!localStorage.getItem("loggedInUser")) {
+        window.location.href = "login.html";
+    }
+</script>
+
+<h1 class="title">Welcome, <span id="userName"></span> </h1>
+<br><br>
+
+<div class="container">
+
+    <a href="profile.html" class="dash-card">Profile</a>
+    <a href="notes.html" class="dash-card">My Notes</a>
+    <!-- <a href="cart.html" class="dash-card">View Cart</a> -->
+    <br><br>
+
+    <!--  ADDED PRODUCTS SECTION  -->
+    <h2 class="section-title">Products</h2>
+
+    <div class="product-list">
+
+        <div class="product-card">
+            <h1 class="heading">Notebook</h1>
+            <img src="images/images.png" alt="Book" height="125" width="150">
+            <p >₹50</p>
+            <button class="add-btn" onclick="addToCart('Notebook', 50)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <h1 class="heading">Pen</h1>
+            <img src="images/images1.png" alt="Pen" height="125" width="150">
+            <p>₹10</p>
+            <button class="add-btn" onclick="addToCart('Pen', 10)">Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <h1 class="heading">Bag</h1>
+            <img src="images/images2.jpg" alt="Bag" height="125" width="150">
+            <p>₹300</p>
+            <button class="add-btn" onclick="addToCart('Bag', 300)">Add to Cart</button>
+        </div>
+
+    </div>
+    <!--  PRODUCTS SECTION END  -->
+
+    <button onclick="logout()" class="btn1" style="margin-top:20px;">Logout</button>
+</div>
+
+<script>
+    // Display logged-in username
+    document.getElementById("userName").textContent = localStorage.getItem("loggedInUser");
+
+    function logout() {
+        localStorage.removeItem("loggedInUser");
+        window.location.href = "index.html";
+    }
+
+    //  ADD TO CART FUNCTION //
+    function addToCart(productName, price) {
+        let currentUser = localStorage.getItem("loggedInUser");
+        let cartKey = "cart_" + currentUser;
+
+        let cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+
+        cart.push({ name: productName, price: price });
+
+        localStorage.setItem(cartKey, JSON.stringify(cart));
+
+        alert(productName + " added to cart!");
+    }
+</script>
+
+</body>
+</html>

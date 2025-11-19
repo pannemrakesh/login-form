@@ -1,0 +1,36 @@
+/* Dashboard Cards */
+.dash-card {
+    background: #3a5bff;
+    color: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    font-size: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dash-card:hover {
+    background: #1e3adc;
+    transform: scale(1.05);
+}
+body{
+    background-color: antiquewhite;
+}
+.container{
+    text-align: center;
+}
+.title{
+    text-align: center;
+}
+.heading{
+    color: #089b5b;
+    font-size: 50px;
+}
+.btn1:hover{
+    color: #3a5bff;
+}
+.section-title{
+    font-size: 50px;
+}

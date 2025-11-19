@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<script>
+    if (!localStorage.getItem("loggedInUser")) {
+        window.location.href = "login.html";
+    }
+</script>
+
+<h1 class="title">My Profile</h1>
+
+<div class="container">
+
+    <p><strong>Username:</strong> <span id="profileUser"></span></p>
+    <p><strong>Password:</strong> <span id="profilePass"></span></p>
+
+    <h3>Edit Profile</h3>
+
+    <input type="text" id="newUser" placeholder="New Username">
+    <input type="password" id="newPass" placeholder="New Password">
+
+    <button onclick="updateProfile()" class="btn">Update</button>
+
+    <p class="error" id="profileMsg"></p>
+
+    <a href="dashboard.html" class="btn">Back to Dashboard</a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
